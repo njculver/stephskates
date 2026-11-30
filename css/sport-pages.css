@@ -431,6 +431,12 @@ footer {
   text-align: center;
   font-size: 0.82rem;
 }
+footer nav {
+  background: none;
+  border-bottom: none;
+  position: static;
+  z-index: auto;
+}
 footer a { color: var(--lagoon-blue); text-decoration: none; }
 footer .footer-nav { display: flex; justify-content: center; gap: 28px; margin-bottom: 20px; flex-wrap: wrap; }
 footer .footer-nav a { font-size: 0.82rem; }
