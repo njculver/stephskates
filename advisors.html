@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Board of Advisors — The Edge Protocol | Steph Skates</title>
+  <meta name="description" content="The advisors behind The Edge Protocol include elite figure skating Olympians and professional hockey development coaches who validate the figure skating power skating methodology." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── Board of Advisors page additions ── */
+
+    /* Advisor card grid */
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .advisor-card {
+      background: var(--pearl);
+      border: 1px solid var(--platinum);
+    }
+
+    .advisor-card__photo {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background-color: var(--mist);
+      border-bottom: 1px solid var(--platinum);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .advisor-card__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .advisor-card__photo--placeholder {
+      flex-direction: column;
+      gap: 0.5rem;
+      color: var(--slate);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .advisor-card__photo--placeholder span {
+      font-family: var(--body-font);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--lagoon);
+    }
+
+    .advisor-card__body {
+      padding: 1.75rem;
+    }
+
+    .advisor-card__name {
+      font-family: var(--display-font);
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 700;
+      color: var(--graphite);
+      line-height: 1.15;
+      margin-bottom: 0.25rem;
+    }
+
+    .advisor-card__title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--lagoon);
+      margin-bottom: 1.25rem;
+    }
+
+    .advisor-card__quote {
+      font-family: var(--display-font);
+      font-size: clamp(16px, 1.8vw, 19px);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--graphite);
+      line-height: 1.45;
+      border-left: 3px solid var(--lagoon);
+      padding-left: 1rem;
+      margin: 0;
+    }
+
+    /* Intro pull-quote block */
+    .intro-pull {
+      max-width: 720px;
+      margin: 2rem 0 0;
+    }
+
+    .intro-pull p {
+      font-size: clamp(17px, 1.9vw, 20px);
+      line-height: 1.65;
+      color: var(--slate);
+    }
+
+    /* Section intro two-col */
+    .advisors-intro {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .advisors-intro__credential-list {
+      list-style: none;
+      border: 1px solid var(--platinum);
+      margin-top: 0.5rem;
+    }
+
+    .advisors-intro__credential-list li {
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--mist);
+      color: var(--graphite);
+      line-height: 1.4;
+    }
+
+    .advisors-intro__credential-list li:last-child {
+      border-bottom: none;
+    }
+
+    .advisors-intro__credential-list li strong {
+      color: var(--lagoon);
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Methodology validation section */
+    .methodology-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .methodology-bar__item {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(191,197,201,0.25);
+    }
+
+    .methodology-bar__item h3 {
+      color: var(--lagoon);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .methodology-bar__item p {
+      font-size: 0.9rem;
+      color: var(--mist);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .advisors-intro {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .methodology-bar {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .advisor-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-wordmark">Steph<span>Skates</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="advisors.html">Advisors</a></li>
+      <li><a href="edge-audit.html">Edge Audit</a></li>
+      <li><a href="pilot.html">Pilot Cohort</a></li>
+      <li><a href="apply.html" class="nav-cta">Apply</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="container">
+    <p class="hero__badge">Board of Advisors</p>
+    <h1>The people who have seen elite skating<br>from every angle of the sport.</h1>
+    <p class="hero__sub">The Edge Protocol's methodology is grounded in a principle that the best NHL skating coaches and pro scouts already know: figure skating builds the edge mechanics that hockey demands at the highest level. These advisors have spent careers at that intersection.</p>
+  </div>
+</section>
+
+<!-- ── Section 1: Why These Advisors Matter ── -->
+<section>
+  <div class="container">
+    <p class="section__label">Why Advisors?</p>
+    <div class="advisors-intro">
+      <div>
+        <h2 class="section__headline section__headline--display">This methodology is not novel. It is validated by the people who built elite skating programs at the highest levels of the sport.</h2>
+        <p>The most effective NHL power skating coaches share a common foundation — they built edge mechanics through figure skating before they ever coached hockey. The precise blade engagement, hip alignment, and weight transfer that scouts identify as elite-level skating are not hockey-specific skills. They come from a methodology developed over a century of competitive figure skating at the Olympic level.</p>
+        <p>Stephanie Culver did not invent this relationship. She embodied it — competing as a three-time U.S. National Champion and ISU World Championships competitor before applying that same edge framework to hockey development. The advisors below have operated at the elite level of this intersection: coaches, competitors, and evaluators who have seen what elite skating looks like from the ice, the judges' stand, and the scouts' rink-side position.</p>
+        <p>Their validation is not honorary. It is experiential.</p>
+      </div>
+      <div>
+        <p class="section__label">The Methodology Bridge</p>
+        <ul class="advisors-intro__credential-list">
+          <li>
+            <strong>Figure Skating Foundation</strong>
+            Precision edge mechanics, blade engagement, and weight transfer built before speed or power
+          </li>
+          <li>
+            <strong>NHL / Pro Application</strong>
+            The same mechanics elite NHL power skating coaches teach — because they learned from the same source
+          </li>
+          <li>
+            <strong>Scout Evaluation Lens</strong>
+            Edge quality is the first filter at every level — from AAA through the NHL draft
+          </li>
+          <li>
+            <strong>Olympian Standard</strong>
+            The precision demanded at the Olympic and World Championship level sets the ceiling for what skating can become
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Section 2: Advisors ── -->
+<section class="section--alt">
+  <div class="container">
+    <p class="section__label">The Advisors</p>
+    <h2 class="section__headline">Quality over quantity. These are people who can speak directly to the methodology — not honorary endorsers.</h2>
+
+    <div class="advisor-grid">
+
+      <!-- Advisor 1 -->
+      <article class="advisor-card">
+        <div class="advisor-card__photo advisor-card__photo--placeholder">
+          <span>Photo Pending Permission</span>
+          [Advisor 1 Photo]
+        </div>
+        <div class="advisor-card__body">
+          <div class="advisor-card__name">[Advisor Name]</div>
+          <div class="advisor-card__title">[Title / Affiliation — e.g., Olympic Medalist, U.S. Figure Skating]</div>
+          <blockquote class="advisor-card__quote">
+            "[One-sentence endorsement speaking to the figure skating → hockey power skating methodology.]"
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- Advisor 2 -->
+      <article class="advisor-card">
+        <div class="advisor-card__photo advisor-card__photo--placeholder">
+          <span>Photo Pending Permission</span>
+          [Advisor 2 Photo]
+        </div>
+        <div class="advisor-card__body">
+          <div class="advisor-card__name">[Advisor Name]</div>
+          <div class="advisor-card__title">[Title / Affiliation — e.g., Power Skating Director, NHL Organization]</div>
+          <blockquote class="advisor-card__quote">
+            "[One-sentence endorsement speaking to the figure skating → hockey power skating methodology.]"
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- Advisor 3 -->
+      <article class="advisor-card">
+        <div class="advisor-card__photo advisor-card__photo--placeholder">
+          <span>Photo Pending Permission</span>
+          [Advisor 3 Photo]
+        </div>
+        <div class="advisor-card__body">
+          <div class="advisor-card__name">[Advisor Name]</div>
+          <div class="advisor-card__title">[Title / Affiliation — e.g., Head Coach / Skating Coordinator, NCAA Program]</div>
+          <blockquote class="advisor-card__quote">
+            "[One-sentence endorsement speaking to the figure skating → hockey power skating methodology.]"
+          </blockquote>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Section 3: What Validates the Methodology (dark) ── -->
+<section class="section--dark">
+  <div class="container">
+    <p class="section__label">The Evidence Behind the Methodology</p>
+    <h2 class="section__headline" style="color: var(--pearl);">The best NHL skating coaches came from the same place.</h2>
+    <p style="max-width: 680px; color: var(--mist);">The figure skating → hockey power skating methodology is not a niche coaching philosophy. It is the shared foundation of the skating coaches who have produced the most technically proficient players in professional hockey. When you trace the edge mechanics of elite NHL skaters back to where they were built — it is almost always a figure skating coach who built them.</p>
+
+    <div class="methodology-bar">
+      <div class="methodology-bar__item">
+        <h3>Olympic Precision</h3>
+        <p>Figure skating demands edge mechanics at a standard hockey skating never requires. Training to that ceiling produces capabilities that exceed what hockey alone can develop.</p>
+      </div>
+      <div class="methodology-bar__item">
+        <h3>The NHL Connection</h3>
+        <p>The power skating coaches who work with professional organizations built their methodology on figure skating fundamentals. The connection is documented and deliberate.</p>
+      </div>
+      <div class="methodology-bar__item">
+        <h3>Scout Visibility</h3>
+        <p>Edge quality is visible immediately to trained evaluators. Scouts who spent careers watching both sports identify the same markers — because the mechanics are identical.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Section 4: Stephanie's Network ── -->
+<section>
+  <div class="container">
+    <p class="section__label">The Founder's Connections</p>
+    <h2 class="section__headline section__headline--display">These relationships were not sourced.<br>They were built on the ice.</h2>
+
+    <div class="two-col">
+      <div>
+        <p>Stephanie Culver's advisor relationships were not assembled for marketing purposes. They were formed over a career that spanned 15 years of elite competitive figure skating, including multiple national championships and competition at the ISU World level with the Haydenettes.</p>
+        <p>In that career, Stephanie skated with and alongside coaches and competitors who went on to define elite power skating at the Olympic and professional levels. Those connections give her a direct line to the people who can speak to this methodology from personal experience — because they developed their own skating through the same framework.</p>
+        <p>When the advisors below endorse The Edge Protocol, they are not endorsing a concept. They are validating a methodology they understand from the inside of the sport.</p>
+      </div>
+      <div>
+        <blockquote>The people who validate this program are the ones who built their edge mechanics the same way — before hockey ever entered the picture.</blockquote>
+        <ul class="cred-list">
+          <li>Stephanie competed with the Haydenettes — the most decorated synchronized team in U.S. history</li>
+          <li>ISU World Synchronized Skating Championships competitor</li>
+          <li>USFS Competition Judge since 2018 — the same evaluation lens scouts apply</li>
+          <li>20+ years coaching experience in the Twin Cities figure skating ecosystem</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="section--alt">
+  <div class="container">
+    <div class="about-cta" style="padding: 5rem 0; text-align: center;">
+      <p class="section__label" style="text-align: center;">Ready to See the Methodology in Action?</p>
+      <h2 style="font-family: var(--display-font); font-size: clamp(26px, 3.5vw, 40px); font-weight: 700; color: var(--lagoon); line-height: 1.1; margin-bottom: 1rem;">The first step is an Edge Audit.</h2>
+      <p style="max-width: 520px; margin: 0 auto 2.25rem; color: var(--slate); line-height: 1.6;">See what the Edge Protocol's evaluation framework finds in your player's skating — the same assessment process advisors describe as the methodology's defining differentiator.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="apply.html" class="btn btn--primary btn--large">Apply for The Edge Protocol &rarr;</a>
+        <a href="edge-audit.html" class="btn btn--outline">Learn About the Edge Audit</a>
+      </div>
+      <p style="margin-top: 1.25rem; font-size: 0.8rem; color: var(--slate);">Five minutes. No commitment. We review every application and reach out within 48 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer__wordmark">Steph<span>Skates</span></div>
+        <div class="footer__tagline">Edges First. Always.</div>
+      </div>
+      <ul class="footer__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Stephanie</a></li>
+        <li><a href="advisors.html">Board of Advisors</a></li>
+        <li><a href="edge-audit.html">Edge Audit</a></li>
+        <li><a href="edge-sprint.html">Edge Sprint</a></li>
+        <li><a href="90-day-protocol.html">90-Day Protocol</a></li>
+        <li><a href="pilot.html">Founding Cohort</a></li>
+        <li><a href="apply.html">Apply</a></li>
+      </ul>
+      <div>
+        <p style="font-size: 0.9rem; color: var(--mist);">The Edge Protocol<br>Twin Cities, MN</p>
+        <p style="font-size: 0.85rem; color: var(--slate); margin-top: 0.5rem;">The jump to elite starts with your edges.</p>
+      </div>
+    </div>
+    <p class="footer__copy">&copy; 2026 Steph Skates. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
