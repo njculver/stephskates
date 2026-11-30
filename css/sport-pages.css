@@ -435,10 +435,149 @@ footer a { color: var(--lagoon-blue); text-decoration: none; }
 footer .footer-nav { display: flex; justify-content: center; gap: 28px; margin-bottom: 20px; flex-wrap: wrap; }
 footer .footer-nav a { font-size: 0.82rem; }
 
+/* --- PHOTO GRID (credentials section) --- */
+.credentials-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.credentials-photo-grid img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 6px;
+  display: block;
+}
+.credentials-photo-grid img.landscape {
+  aspect-ratio: 4 / 3;
+  grid-column: 1 / -1;
+}
+
+/* --- PARTNER DANCE CALLOUT --- */
+.partner-dance-callout {
+  background: var(--deep-graphite);
+  color: var(--white);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin-top: 24px;
+}
+.partner-dance-callout .pdc-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lagoon-blue);
+  margin-bottom: 10px;
+}
+.partner-dance-callout p {
+  font-size: 0.93rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.partner-dance-callout p:last-child { margin-bottom: 0; }
+.partner-dance-callout strong { color: var(--white); }
+
+/* --- LIFE SKILLS SECTION --- */
+.section-life-skills {
+  padding: var(--section-pad);
+  background: var(--deep-graphite);
+  color: var(--white);
+}
+.section-life-skills h2 {
+  font-family: var(--font-headline);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+.section-life-skills .lead {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.8);
+  max-width: 640px;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+.life-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+}
+.life-skill-card {
+  border-left: 3px solid var(--lagoon-blue);
+  padding-left: 20px;
+}
+.life-skill-card h3 {
+  font-weight: 600;
+  font-size: 0.97rem;
+  margin-bottom: 8px;
+  color: var(--white);
+}
+.life-skill-card p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.6;
+}
+
+/* --- HOCKEY OFFSHOOT SECTION --- */
+.section-hockey-offshoot {
+  padding: 48px 24px;
+  background: var(--pearl-white);
+  border-top: 1px solid rgba(109,147,167,0.2);
+}
+.hockey-offshoot-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hockey-offshoot-inner p {
+  font-size: 1rem;
+  color: var(--blue-slate);
+}
+.hockey-offshoot-inner strong {
+  color: var(--deep-graphite);
+}
+
+/* --- FAQ --- */
+.section-faq {
+  padding: var(--section-pad);
+  background: var(--pearl-white);
+}
+.section-faq h2 {
+  font-family: var(--font-headline);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  margin-bottom: 36px;
+  color: var(--deep-graphite);
+}
+.faq-item {
+  border-bottom: 1px solid rgba(109,147,167,0.2);
+  padding: 20px 0;
+}
+.faq-item:last-child { border-bottom: none; }
+.faq-item h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.97rem;
+  color: var(--deep-graphite);
+  margin-bottom: 8px;
+}
+.faq-item p {
+  font-size: 0.93rem;
+  color: var(--blue-slate);
+  line-height: 1.65;
+}
+
 /* --- RESPONSIVE --- */
 @media (max-width: 640px) {
   .nav-links { display: none; }
   .interest-form { padding: 28px 20px; }
   .services-grid { grid-template-columns: 1fr; }
   .why-grid { grid-template-columns: 1fr; }
+  .credentials-photo-grid { grid-template-columns: 1fr; }
 }
